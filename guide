@@ -1,0 +1,319 @@
+for the Samsung Galaxy S21 
+
+Don’t panic. In most cases, the device can be restored completely by flashing official Samsung stock firmware using Odin.
+
+This guide covers:
+
+Bootloop fixes
+Soft brick recovery
+Restoring stock firmware
+Returning to One UI
+Fixing failed ROM flashes
+Recovering from “Only Official Binaries” errors
+Re-locking after modifications
+
+This method works for:
+
+Samsung Galaxy S21
+Galaxy S21+
+Galaxy S21 Ultra
+Before You Start
+What You Need
+Required Files & Tools
+Tool	Purpose
+Samsung USB Drivers	Device detection
+Odin Flash Tool	Firmware flashing
+Official Firmware	Restore stock system
+USB-C Cable	Data connection
+Windows PC	Odin only works on Windows
+Step 1 — Download Samsung USB Drivers
+
+Install Samsung USB drivers first.
+
+Download:
+
+https://developer.samsung.com/android-usb-driver
+
+After installation:
+
+Restart your PC
+Reconnect the phone
+Step 2 — Download Odin Flash Tool
+
+Use a recent Odin version.
+
+Recommended:
+
+Odin3_v3.14.4
+
+Download:
+
+https://odindownload.com
+
+Extract Odin to your desktop.
+
+Step 3 — Find Your Exact Galaxy S21 Model
+
+This is VERY important.
+
+Wrong firmware can fail or brick further.
+
+Common S21 models:
+
+Device	Model
+Galaxy S21	SM-G991B
+Galaxy S21+	SM-G996B
+Galaxy S21 Ultra	SM-G998B
+
+You can usually find the model:
+
+on the back label
+recovery mode
+download mode
+Step 4 — Download Official Firmware
+
+Use trusted firmware sources.
+
+Recommended websites:
+
+https://samfw.com
+https://samfrew.com
+https://www.sammobile.com/firmwares
+
+Download firmware matching:
+
+exact model
+exact region/CSC
+
+Example:
+
+SM-G991B / XEF / Android 15
+
+Firmware package usually includes:
+
+File	Purpose
+BL	Bootloader
+AP	System & recovery
+CP	Modem
+CSC	Clean flash
+HOME_CSC	Keep user data
+Step 5 — Boot the Phone into Download Mode
+
+If device is soft-bricked:
+
+Method
+Power off completely
+Hold:
+Volume Up + Volume Down
+Connect USB cable to PC
+Download Mode screen appears
+Press Volume Up to continue
+
+You should now see:
+
+Downloading...
+Do not turn off target
+Step 6 — Open Odin
+
+Run:
+
+Odin3.exe
+
+If drivers installed correctly:
+
+Odin shows blue COM port
+Device detected successfully
+
+Example:
+
+COM3 Added!!
+Step 7 — Load Firmware Files into Odin
+
+Inside Odin:
+
+Slot	Firmware File
+BL	BL_xxx.tar.md5
+AP	AP_xxx.tar.md5
+CP	CP_xxx.tar.md5
+CSC	CSC_xxx.tar.md5
+
+IMPORTANT:
+
+Use:
+
+CSC → full wipe clean flash
+HOME_CSC → keep data
+
+For bricked devices:
+
+Use normal CSC for clean installation.
+Step 8 — Odin Settings
+
+Inside Odin:
+
+ONLY check:
+Auto Reboot
+F.Reset Time
+
+DO NOT enable:
+
+Re-partition
+NAND Erase
+Flash Lock
+
+Incorrect settings can hard brick the device.
+
+Step 9 — Start Flashing
+
+Click:
+
+Start
+
+The flashing process takes:
+
+5–15 minutes
+
+Do NOT:
+
+disconnect cable
+move phone
+shut down PC
+
+During flashing:
+
+progress bar appears
+device may reboot multiple times
+Step 10 — Wait for PASS Message
+
+If successful, Odin shows:
+
+PASS!
+
+Phone reboots automatically.
+
+First boot may take:
+
+5–10 minutes
+
+Be patient.
+
+If Device Is Stuck in Bootloop After Flash
+
+Sometimes leftover data causes bootloops.
+
+Fix:
+
+Boot into Recovery Mode
+Power off
+Hold:
+Volume Up + Power
+Samsung Recovery appears
+
+Then:
+
+Wipe data/factory reset
+Reboot system
+
+This usually fixes startup loops.
+
+Common Odin Errors & Fixes
+FAIL! SHA256 Error
+Cause
+old Odin version
+Fix
+
+Use:
+
+Odin 3.14.4 or newer
+Device Not Detected
+Fixes
+reinstall Samsung drivers
+change USB port
+use USB 2.0 port
+replace cable
+Only Official Released Binaries Are Allowed
+Cause
+KG/RMM lock
+bootloader restrictions
+Fix
+flash full stock firmware
+use correct CSC
+wait 7 days if OEM Unlock recently disabled
+Stuck at SetupConnection
+Fixes
+change cable
+disable antivirus
+use another USB port
+reboot PC
+Important Notes About Bootloader Versions
+
+Samsung firmware has bootloader versions.
+
+Example:
+
+G991BXXS9...
+
+The number:
+
+9
+
+is the bootloader version.
+
+You CANNOT downgrade to lower bootloader versions.
+
+Example:
+
+Bootloader 9 → cannot flash Bootloader 8 firmware
+
+Odin will fail.
+
+Returning Completely to Stock
+
+If you want full stock condition:
+
+Flash:
+
+BL
+AP
+CP
+CSC
+
+Then:
+
+lock bootloader (if applicable)
+remove root
+remove custom recovery
+
+This restores:
+
+One UI
+OTA updates
+Samsung apps
+stock recovery
+How To Check If Flash Was Successful
+
+After setup:
+
+Check:
+
+IMEI working
+Wi-Fi working
+cameras working
+SIM detection
+baseband version
+software info
+
+If all functions work:
+
+Device successfully recovered.
+Tips to Avoid Bricking Again
+Before Flashing Anything
+
+Always:
+
+backup EFS
+verify firmware model
+unlock bootloader properly
+use compatible ROMs
+verify checksums
+keep stock firmware ready
